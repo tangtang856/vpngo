@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>代理客户端使用教程（共 40 篇）：Clash、Shadowrocket 与 Sing-box 配置指南 - VPNGo 机场百科</title>
+  <meta name="description" content="系统整理 40 篇全平台客户端使用教程，覆盖 Windows、macOS、iOS、Android、OpenWrt 路由器、电视盒子与常见故障排查。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://vpngo.wiki/tutorials/">
+  <link rel="icon" type="image/svg+xml" href="../images/vpngo-logo.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://vpngo.wiki/"},{"@type":"ListItem","position":2,"name":"使用教程","item":"https://vpngo.wiki/tutorials/"}]},{"@type":"CollectionPage","name":"使用教程中心（40 篇）","url":"https://vpngo.wiki/tutorials/","inLanguage":"zh-CN"}]}</script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">跳至正文内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="VPNGo 机场百科 首页">
+        <img src="../images/vpngo-logo.svg" alt="VPNGo 机场百科 标识" width="32" height="32" class="brand-logo">
+        <span class="brand-text"><span class="brand-name">VPNGo 机场百科</span><span class="brand-sub">vpngo.wiki</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="主导航">
+        <ul>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../recommend/index.html">机场推荐</a></li>
+          <li><a href="../ranking/index.html">机场排行</a></li>
+          <li><a href="../reviews/index.html">机场测评</a></li>
+          <li><a href="../knowledge/index.html">知识库</a></li>
+          <li><a href="../tutorials/index.html" class="is-active">使用教程</a></li>
+          <li><a href="../blog/index.html">博客文章</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <details class="contact-popover">
+          <summary aria-label="展开联络我们菜单">联络我们</summary>
+          <div class="contact-popover-panel" role="dialog" aria-label="官方联络方式">
+            <p class="contact-popover-title">官方商务与技术联络</p>
+            <p class="contact-popover-sub">商务合作、品牌测评入驻、套餐数据勘误或节点选型咨询，欢迎通过以下官方渠道直连：</p>
+            <div class="contact-channel-list">
+              <a class="contact-channel-btn" href="mailto:xintangtang888@gmail.com">
+                <span class="cc-icon cc-gmail" aria-hidden="true">M</span>
+                <span class="cc-meta">
+                  <strong>Gmail 商务邮箱</strong>
+                  <span>xintangtang888@gmail.com</span>
+                </span>
+              </a>
+              <a class="contact-channel-btn" href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer nofollow">
+                <span class="cc-icon cc-tg" aria-hidden="true">TG</span>
+                <span class="cc-meta">
+                  <strong>Telegram 即时联络</strong>
+                  <span>@xintangtang</span>
+                </span>
+              </a>
+            </div>
+            <div class="contact-popover-foot">
+              <span>通常 24 小时内响应</span>
+              <a href="../contact/index.html">联系详情 →</a>
+            </div>
+          </div>
+        </details>
+        <a class="search-link" href="../search/index.html" aria-label="站内搜索"><span>搜索</span></a>
+        <details class="mobile-menu">
+          <summary>菜单</summary>
+          <nav class="mobile-menu-panel" aria-label="移动端导航">
+            <ul>
+              <li><a href="../index.html">首页</a></li>
+              <li><a href="../recommend/index.html">机场推荐</a></li>
+              <li><a href="../ranking/index.html">机场排行</a></li>
+              <li><a href="../reviews/index.html">机场测评</a></li>
+              <li><a href="../knowledge/index.html">知识库</a></li>
+              <li><a href="../tutorials/index.html" class="is-active">使用教程</a></li>
+              <li><a href="../blog/index.html">博客文章</a></li>
+              <li><a href="../search/index.html">站内搜索</a></li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" class="site-main">
+    <div class="container page-wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <ol><li><a href="../index.html">首页</a></li><li><span aria-current="page">使用教程</span></li></ol>
+      </nav>
+      <header class="page-hero">
+        <span class="badge">客户端上手指南</span>
+        <h1>使用教程（共 40 篇）</h1>
+        <p class="page-lead">覆盖 Windows、macOS、iOS、Android、路由器/大屏设备以及常见排障与进阶分流实操，按设备分组快速查找。</p>
+        <div class="page-meta-row">
+          <span>教程总数：40 篇</span>
+          <span>数据核验：2027-12-08</span>
+          <a href="../recommend/index.html">先选机场节点 →</a>
+        </div>
+      </header>
+      <div class="content-with-sidebar">
+        <div class="content-primary">
+          <figure class="article-cover">
+            <img src="../images/cover-client-setup-tutorial.svg" alt="全平台客户端订阅导入与分流教程封面" width="1200" height="630">
+            <figcaption>覆盖 6 大设备与进阶分组，共 40 篇完整配置与排障手册。</figcaption>
+          </figure>
+          <section class="category-strip" aria-label="按平台跳转">
+            <h2>按平台快速跳转</h2>
+            <div class="category-pills">
+              <a class="cat-pill" href="#tut-group-1">Windows 教程 (8)</a>
+              <a class="cat-pill" href="#tut-group-2">macOS 教程 (6)</a>
+              <a class="cat-pill" href="#tut-group-3">iOS / iPadOS 教程 (6)</a>
+              <a class="cat-pill" href="#tut-group-4">Android 教程 (6)</a>
+              <a class="cat-pill" href="#tut-group-5">路由器与大屏设备教程 (6)</a>
+              <a class="cat-pill" href="#tut-group-6">排障与进阶实操教程 (8)</a>
+            </div>
+          </section>
+          <section class="section-articles" id="tut-group-1">
+            <div class="section-head">
+              <div>
+                <h2>Windows 教程（8 篇）</h2>
+                <p>标准实操步骤与常见故障排查清单。</p>
+              </div>
+            </div>
+            <div class="archive-list">
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="windows-clash-verge-rev-guide.html">Windows Clash Verge Rev 安装、导入订阅与分流完整教程</a></h3>
+                <p>手把手演示 Windows 安装 Clash Verge Rev（Mihomo 内核）、导入机场订阅、开启系统代理与规则分流。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="windows-mihomo-party-guide.html">Windows Mihomo Party 配置教程：界面简洁的新手上手指南</a></h3>
+                <p>介绍 Mihomo Party 在 Windows 下的订阅导入、自动更新、节点测速与 TUN 模式开关方法。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="windows-flclash-setup-guide.html">Windows FlClash 安装与订阅配置教程（跨平台统一体验）</a></h3>
+                <p>演示基于 Flutter 的 FlClash 在 Windows 电脑上导入节点与配置规则分流的步骤。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="windows-v2rayn-vless-hysteria2.html">Windows v2rayN 配置教程：支持 VLESS Reality 与 Hysteria2 订阅</a></h3>
+                <p>详解 v2rayN 切换 Xray/Sing-box 核心、添加订阅分组、测试真连接延迟与设置绕过大陆路由。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="windows-singbox-setup-guide.html">Windows Sing-box 客户端安装与 JSON 配置导入指南</a></h3>
+                <p>面向喜欢轻量化内核的用户，演示 Windows 下使用 Sing-box 导入配置文件与查看日志。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="windows-tun-mode-terminal.html">Windows 开启 TUN 模式接管命令行、Git 与 WSL2 流量教程</a></h3>
+                <p>解决系统代理无法接管终端和部分桌面软件的问题，安全启用服务模式与虚拟网卡。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="windows-proxy-conflict-fix.html">Windows 系统代理端口冲突与浏览器扩展打架排查教程</a></h3>
+                <p>一步步排查 SwitchyOmega、安全软件与残留代理设置导致网页无法打开的常见原因。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="windows-auto-update-rules.html">Windows 客户端定时更新订阅与 GeoSite 分流规则集教程</a></h3>
+                <p>设置每 24 小时自动同步节点与最新国内外分流规则，避免入口 IP 变更后断连。</p>
+              </div>
+            </article>
+          </div>
+          </section>
+
+          <section class="section-articles" id="tut-group-2">
+            <div class="section-head">
+              <div>
+                <h2>macOS 教程（6 篇）</h2>
+                <p>标准实操步骤与常见故障排查清单。</p>
+              </div>
+            </div>
+            <div class="archive-list">
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="macos-clash-verge-rev-guide.html">macOS Clash Verge Rev 安装（Apple Silicon / Intel）与订阅导入教程</a></h3>
+                <p>涵盖 M 系列与 Intel Mac 安装授权、导入机场订阅、开启系统代理与开机自启设置。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="macos-clashx-meta-guide.html">macOS ClashX Meta / Mihomo 配置与菜单栏快捷切换教程</a></h3>
+                <p>介绍 macOS 轻量菜单栏客户端导入托管配置、查看延迟与切换规则/全局模式的方法。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="macos-surge-profile-guide.html">macOS Surge 导入机场托管配置与策略组管理教程</a></h3>
+                <p>演示在 Surge for Mac 中导入托管订阅、配置自动测速组（url-test）与增强模式。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="macos-stash-setup-guide.html">macOS Stash 订阅导入、覆写规则与流媒体分流配置教程</a></h3>
+                <p>利用 Stash 兼容 Clash 配置的特点，在 Mac 上快速实现精细化分流与规则覆写。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="macos-singbox-client-guide.html">macOS Sing-box 官方客户端配置与分流上手指南</a></h3>
+                <p>详解 Mac App Store 版本 Sing-box 导入远端订阅、开启 TUN 与排查权限弹窗。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="macos-terminal-git-homebrew-proxy.html">macOS 终端（Zsh）、Git 与 Homebrew 走机场代理配置教程</a></h3>
+                <p>配置 HTTP_PROXY / ALL_PROXY 快捷别名或通过增强模式加速终端开发工具下载。</p>
+              </div>
+            </article>
+          </div>
+          </section>
+
+          <section class="section-articles" id="tut-group-3">
+            <div class="section-head">
+              <div>
+                <h2>iOS / iPadOS 教程（6 篇）</h2>
+                <p>标准实操步骤与常见故障排查清单。</p>
+              </div>
+            </div>
+            <div class="archive-list">
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="ios-shadowrocket-beginner-guide.html">iOS Shadowrocket（小火箭）完整新手教程：导入订阅与连接节点</a></h3>
+                <p>从美区 Apple ID 获取、扫描二维码/复制订阅导入、延迟测试到开启配置分流的全流程。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="ios-shadowrocket-rules-guide.html">Shadowrocket 分流规则与去广告配置进阶教程</a></h3>
+                <p>配置国内外自动分流模块，确保微信/国内 App 直连高速，同时精准分流 AI 与流媒体。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="ios-stash-import-guide.html">iOS Stash 订阅导入与策略组自动切换设置教程</a></h3>
+                <p>演示 Stash iOS 版导入 Clash 订阅、开启按需连接与自动选择最低延迟节点。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="ios-quantumult-x-guide.html">iOS Quantumult X 节点订阅与分流规则入门配置教程</a></h3>
+                <p>详解 Quantumult X 添加节点资源、配置分流策略与开启定时更新的清晰步骤。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="ios-loon-setup-guide.html">iOS Loon 客户端订阅导入、测速与策略组上手教程</a></h3>
+                <p>介绍 Loon 在 iPhone/iPad 上导入机场订阅、设置延迟自动优选与网络切换保活。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="ios-singbox-official-guide.html">iOS Sing-box 官方端安装与远端配置文件导入教程</a></h3>
+                <p>免费轻量的 Sing-box iOS 官方应用导入机场 Sing-box 订阅与常见连接排错。</p>
+              </div>
+            </article>
+          </div>
+          </section>
+
+          <section class="section-articles" id="tut-group-4">
+            <div class="section-head">
+              <div>
+                <h2>Android 教程（6 篇）</h2>
+                <p>标准实操步骤与常见故障排查清单。</p>
+              </div>
+            </div>
+            <div class="archive-list">
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="android-clash-meta-guide.html">Android Clash Meta for Android 安装、导入订阅与分流教程</a></h3>
+                <p>演示安卓手机安装 Clash Meta、粘贴机场订阅 URL、开启覆写与切换规则模式。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="android-flclash-guide.html">Android FlClash 上手教程：简洁界面与一键导入节点</a></h3>
+                <p>适合安卓新手的 FlClash 安装、电池优化白名单设置与通知栏快捷开关教程。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="android-v2rayng-guide.html">Android v2rayNG 订阅导入、路由分流与 VLESS/Hysteria2 配置</a></h3>
+                <p>详解 v2rayNG 添加订阅分组、设置绕过局域网及大陆地址与测试真连接延迟。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="android-nekobox-hysteria2-guide.html">Android NekoBox 客户端配置教程：全面支持 Hysteria2 与 TUIC</a></h3>
+                <p>演示 NekoBox 导入多协议订阅、开启分应用代理（仅指定 App 走节点）的操作步骤。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="android-singbox-official-guide.html">Android Sing-box 官方客户端配置与分应用代理教程</a></h3>
+                <p>利用 Sing-box 安卓端实现按应用分流与低功耗后台保活设置。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="android-lan-hotspot-share.html">Android 手机开启局域网共享，让电脑或游戏机共用代理节点教程</a></h3>
+                <p>演示在客户端开启“允许来自局域网的连接”，并配置同 Wi-Fi 下其他设备的 HTTP 代理。</p>
+              </div>
+            </article>
+          </div>
+          </section>
+
+          <section class="section-articles" id="tut-group-5">
+            <div class="section-head">
+              <div>
+                <h2>路由器与大屏设备教程（6 篇）</h2>
+                <p>标准实操步骤与常见故障排查清单。</p>
+              </div>
+            </div>
+            <div class="archive-list">
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="router-openwrt-openclash-guide.html">OpenWrt OpenClash 安装与订阅导入透明代理基础教程</a></h3>
+                <p>介绍 OpenWrt 路由器配置 OpenClash Fake-IP 模式、导入机场订阅与定时更新规则。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="router-openwrt-passwall2-guide.html">OpenWrt PassWall2 节点订阅与分流规则配置教程</a></h3>
+                <p>适合轻量路由器的 PassWall2 订阅管理、主备节点切换与 DNS 分流设置。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="router-openwrt-homeproxy-singbox.html">OpenWrt HomeProxy（Sing-box 内核）透明代理上手教程</a></h3>
+                <p>新一代 Sing-box 路由器插件 HomeProxy 的订阅导入与国内外分流配置说明。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="router-merlin-setup-guide.html">华硕梅林固件科学代理基础配置与稳定性维护指南</a></h3>
+                <p>整理梅林固件节点订阅导入、国内白名单模式与内存占用优化建议。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="tv-apple-tv-proxy-setup.html">Apple TV（tvOS）借助 Stash / Shadowrocket 观看 4K 流媒体教程</a></h3>
+                <p>详解 Apple TV 直接安装 tvOS 客户端或通过手机局域网共享代理的两种实用方案。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="tv-android-tv-box-guide.html">Android TV 与电视盒子安装代理客户端与遥控器适配教程</a></h3>
+                <p>演示在谷歌电视/电视盒子上安装适配遥控器操作的客户端并导入机场订阅。</p>
+              </div>
+            </article>
+          </div>
+          </section>
+
+          <section class="section-articles" id="tut-group-6">
+            <div class="section-head">
+              <div>
+                <h2>排障与进阶实操教程（8 篇）</h2>
+                <p>标准实操步骤与常见故障排查清单。</p>
+              </div>
+            </div>
+            <div class="archive-list">
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="troubleshoot-subscription-import-fail.html">导入机场订阅失败、超时或解析报错的 8 步排查教程</a></h3>
+                <p>逐项排查订阅格式不匹配、网络拦截、系统时间偏差与本地代理冲突等常见原因。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="troubleshoot-domestic-sites-slow.html">开启代理后国内网站变慢或微信图片加载慢？分流模式修复教程</a></h3>
+                <p>讲解规则模式与全局模式区别、更新 GeoSite 规则集及修复 DNS 解析绕路。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="troubleshoot-chatgpt-claude-region.html">ChatGPT / Claude 提示地区不支持或风控拦截的节点切换教程</a></h3>
+                <p>教你配置 AI 专属分流规则组，固定使用日本、新加坡或美国优质节点访问。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="troubleshoot-netflix-4k-unlock.html">Netflix / Disney+ 4K 流媒体解锁检测与专用策略组配置教程</a></h3>
+                <p>配置流媒体独立分流策略组，避免日常切节点导致观影地区跳变或降画质。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="troubleshoot-dns-leak-doh.html">DNS 泄漏检测与加密 DNS（DoH / DoT）配置防污染教程</a></h3>
+                <p>一步步检测当前代理是否存在本地 DNS 泄漏，并在客户端正确配置加密上游 DNS。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="advanced-custom-routing-rules.html">自定义分流规则入门：指定域名直连（DIRECT）、代理（PROXY）与拦截</a></h3>
+                <p>学会在 Clash 覆写或 Shadowrocket 中为公司内网、特定网站添加专属分流规则。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="advanced-multi-airport-failover.html">多机场订阅聚合与自动故障转移（Fallback）配置教程</a></h3>
+                <p>将主力专线机场与低价备用机场整合到同一策略组，实现断线无感自动切换。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="advanced-console-ps5-switch-proxy.html">游戏主机（PS5 / Switch / Xbox）局域网代理下载与联机加速教程</a></h3>
+                <p>通过电脑或路由器共享机场节点，显著提升主机商店下载速度与联机稳定性。</p>
+              </div>
+            </article>
+          </div>
+          </section>
+        </div>
+        <aside class="sidebar" aria-label="侧边栏导航">
+          <section class="sidebar-card">
+            <h2 class="sidebar-title">站内搜索</h2>
+            <form class="sidebar-search" action="../search/index.html" method="get" role="search">
+              <label for="sidebar-q" class="sr-only">搜索教程</label>
+              <input id="sidebar-q" type="search" name="q" placeholder="搜索 Clash、小火箭、OpenWrt..." autocomplete="off">
+              <button type="submit">搜索</button>
+            </form>
+          </section>
+          <section class="sidebar-card">
+            <h2 class="sidebar-title">栏目导航</h2>
+            <ul class="sidebar-links">
+              <li><a href="../recommend/index.html">机场推荐<span>15 家精选</span></a></li>
+              <li><a href="../ranking/index.html">机场排行<span>#1–#15 榜单</span></a></li>
+              <li><a href="../reviews/index.html">机场测评<span>15 篇评测</span></a></li>
+              <li><a href="../knowledge/index.html">知识库<span>25 篇词条</span></a></li>
+              <li><a href="../blog/index.html">博客文章<span>100 篇总览</span></a></li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>© 2027 VPNGo 机场百科（vpngo.wiki）. 内容仅供网络技术学习与服务选型参考，价格与线路状态以各服务商最新说明为准。</p>
+      <p class="footer-bottom-links">
+        <a href="../index.html">首页</a>
+        <a href="../about/index.html">关于</a>
+        <a href="../contact/index.html">联系</a>
+        <a href="../privacy/index.html">隐私说明</a>
+        <a href="../sitemap.xml">Sitemap</a>
+      </p>
+    </div>
+  </footer>
+  <a class="back-to-top" href="#top" aria-label="返回页面顶部">↑ 顶部</a>
+</body>
+</html>

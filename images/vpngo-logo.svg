@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="VPNGo 机场百科 Logo">
+  <rect width="64" height="64" rx="14" fill="#1d4ed8"/>
+  <circle cx="32" cy="32" r="19" fill="none" stroke="#93c5fd" stroke-width="2.5"/>
+  <ellipse cx="32" cy="32" rx="9" ry="19" fill="none" stroke="#bfdbfe" stroke-width="2"/>
+  <line x1="13" y1="32" x2="51" y2="32" stroke="#bfdbfe" stroke-width="2"/>
+  <circle cx="32" cy="20" r="4" fill="#ffffff"/>
+  <circle cx="44" cy="39" r="3.5" fill="#5eead4"/>
+  <circle cx="20" cy="39" r="3.5" fill="#5eead4"/>
+</svg>

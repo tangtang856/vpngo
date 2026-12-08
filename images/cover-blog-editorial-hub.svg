@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="VPNGo 机场百科 博客文章与专题归档封面">
+  <rect width="1200" height="630" fill="#f8fafc"/>
+  <rect x="56" y="56" width="1088" height="518" rx="20" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="104" y="110" width="150" height="38" rx="19" fill="#334155"/>
+  <text x="179" y="135" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#ffffff">博客文章</text>
+  <text x="104" y="226" font-family="sans-serif" font-size="50" font-weight="700" fill="#0f172a">全站专题文章与时间归档</text>
+  <text x="104" y="284" font-family="sans-serif" font-size="25" fill="#475569">按分类、标签与更新时间系统检索 vpngo.wiki 全部内容</text>
+  <rect x="104" y="362" width="980" height="116" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="136" y="408" font-family="sans-serif" font-size="22" font-weight="700" fill="#0f172a">结构化目录 · 统一元信息模板 · 可追溯更新记录</text>
+  <text x="136" y="448" font-family="sans-serif" font-size="18" fill="#64748b">覆盖机场推荐、横向排行、节点实测、协议原理与客户端配置教程</text>
+</svg>

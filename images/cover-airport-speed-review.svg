@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="机场节点晚高峰速度与稳定性测评封面">
+  <rect width="1200" height="630" fill="#f8fafc"/>
+  <rect x="56" y="56" width="1088" height="518" rx="20" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="104" y="110" width="150" height="38" rx="19" fill="#0f172a"/>
+  <text x="179" y="135" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#ffffff">机场测评</text>
+  <text x="104" y="226" font-family="sans-serif" font-size="50" font-weight="700" fill="#0f172a">晚高峰测速与稳定性实测</text>
+  <text x="104" y="284" font-family="sans-serif" font-size="25" fill="#475569">电信 / 联通 / 移动多运营商环境记录 · 延迟、吞吐、解锁与倍率核验</text>
+  <polyline points="116,490 280,440 440,455 600,395 760,410 920,360 1070,375" fill="none" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="116,510 280,485 440,492 600,468 760,475 920,450 1070,456" fill="none" stroke="#0f766e" stroke-width="5" stroke-dasharray="10 8"/>
+  <text x="116" y="538" font-family="sans-serif" font-size="16" fill="#64748b">实线：专线节点晚高峰吞吐趋势    虚线：平均往返延迟控制区间</text>
+</svg>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows Sing-box 客户端安装与 JSON 配置导入指南 - VPNGo 机场百科</title>
+  <meta name="description" content="面向喜欢轻量化内核的用户，演示 Windows 下使用 Sing-box 导入配置文件与查看日志。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://vpngo.wiki/tutorials/windows-singbox-setup-guide.html">
+  <link rel="icon" type="image/svg+xml" href="../images/vpngo-logo.svg">
+  <meta property="og:site_name" content="VPNGo 机场百科">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Windows Sing-box 客户端安装与 JSON 配置导入指南 - VPNGo 机场百科">
+  <meta property="og:description" content="面向喜欢轻量化内核的用户，演示 Windows 下使用 Sing-box 导入配置文件与查看日志。">
+  <meta property="og:url" content="https://vpngo.wiki/tutorials/windows-singbox-setup-guide.html">
+  <meta property="og:image" content="https://vpngo.wiki/images/cover-client-setup-tutorial.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://vpngo.wiki/"},{"@type":"ListItem","position":2,"name":"使用教程","item":"https://vpngo.wiki/tutorials/"},{"@type":"ListItem","position":3,"name":"Windows Sing-box 客户端安装与 JSON 配置导入指南","item":"https://vpngo.wiki/tutorials/windows-singbox-setup-guide.html"}]},{"@type":"TechArticle","headline":"Windows Sing-box 客户端安装与 JSON 配置导入指南","description":"面向喜欢轻量化内核的用户，演示 Windows 下使用 Sing-box 导入配置文件与查看日志。","url":"https://vpngo.wiki/tutorials/windows-singbox-setup-guide.html","image":["https://vpngo.wiki/images/cover-client-setup-tutorial.svg"],"inLanguage":"zh-CN","datePublished":"2027-12-08T10:00:00+08:00","dateModified":"2027-12-08T13:15:00+08:00","author":{"@type":"Organization","name":"VPNGo 机场百科 编辑部"}}]}</script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">跳至正文内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="VPNGo 机场百科 首页">
+        <img src="../images/vpngo-logo.svg" alt="VPNGo 机场百科 标识" width="32" height="32" class="brand-logo">
+        <span class="brand-text"><span class="brand-name">VPNGo 机场百科</span><span class="brand-sub">vpngo.wiki</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="主导航">
+        <ul>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../recommend/index.html">机场推荐</a></li>
+          <li><a href="../ranking/index.html">机场排行</a></li>
+          <li><a href="../reviews/index.html">机场测评</a></li>
+          <li><a href="../knowledge/index.html">知识库</a></li>
+          <li><a href="../tutorials/index.html" class="is-active">使用教程</a></li>
+          <li><a href="../blog/index.html">博客文章</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <details class="contact-popover">
+          <summary aria-label="展开联络我们菜单">联络我们</summary>
+          <div class="contact-popover-panel" role="dialog" aria-label="官方联络方式">
+            <p class="contact-popover-title">官方商务与技术联络</p>
+            <p class="contact-popover-sub">商务合作、品牌测评入驻、套餐数据勘误或节点选型咨询，欢迎通过以下官方渠道直连：</p>
+            <div class="contact-channel-list">
+              <a class="contact-channel-btn" href="mailto:xintangtang888@gmail.com">
+                <span class="cc-icon cc-gmail" aria-hidden="true">M</span>
+                <span class="cc-meta">
+                  <strong>Gmail 商务邮箱</strong>
+                  <span>xintangtang888@gmail.com</span>
+                </span>
+              </a>
+              <a class="contact-channel-btn" href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer nofollow">
+                <span class="cc-icon cc-tg" aria-hidden="true">TG</span>
+                <span class="cc-meta">
+                  <strong>Telegram 即时联络</strong>
+                  <span>@xintangtang</span>
+                </span>
+              </a>
+            </div>
+            <div class="contact-popover-foot">
+              <span>通常 24 小时内响应</span>
+              <a href="../contact/index.html">联系详情 →</a>
+            </div>
+          </div>
+        </details>
+        <a class="search-link" href="../search/index.html" aria-label="站内搜索"><span>搜索</span></a>
+        <details class="mobile-menu">
+          <summary>菜单</summary>
+          <nav class="mobile-menu-panel" aria-label="移动端导航">
+            <ul>
+              <li><a href="../index.html">首页</a></li>
+              <li><a href="../recommend/index.html">机场推荐</a></li>
+              <li><a href="../ranking/index.html">机场排行</a></li>
+              <li><a href="../reviews/index.html">机场测评</a></li>
+              <li><a href="../knowledge/index.html">知识库</a></li>
+              <li><a href="../tutorials/index.html" class="is-active">使用教程</a></li>
+              <li><a href="../blog/index.html">博客文章</a></li>
+              <li><a href="../search/index.html">站内搜索</a></li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <div class="container page-wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <ol>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="index.html">使用教程</a></li>
+          <li><span aria-current="page">Windows Sing-box 客户端安装与 JSON 配置导入指南</span></li>
+        </ol>
+      </nav>
+
+      <article class="article-shell">
+        <header class="article-header">
+          <div class="article-header-top">
+            <a href="index.html" class="badge">Windows 教程</a>
+            <span class="read-time">约 4 分钟实操</span>
+          </div>
+          <h1>Windows Sing-box 客户端安装与 JSON 配置导入指南</h1>
+          <p class="article-lead">面向喜欢轻量化内核的用户，演示 Windows 下使用 Sing-box 导入配置文件与查看日志。</p>
+          <div class="article-meta">
+            <span>作者：VPNGo 机场百科 编辑部</span>
+            <span>发布：<time datetime="2027-12-08">2027-12-08</time></span>
+            <span>核验：<strong>2027-12-08</strong></span>
+          </div>
+          <p class="data-source-bar"><strong>适用范围：</strong>Windows 教程 · 建议从官方渠道获取最新版本客户端并定期同步订阅。</p>
+        </header>
+
+        <div class="article-layout">
+          <div class="article-main">
+            <figure class="article-cover">
+              <img src="../images/cover-client-setup-tutorial.svg" alt="Windows Sing-box 客户端安装与 JSON 配置导入指南 操作流程配图" width="1200" height="630">
+              <figcaption>Windows 教程：导入订阅 → 规则分流 → 延迟测试与排障。</figcaption>
+            </figure>
+
+            <section class="takeaways-box" aria-label="配置速览">
+              <h2>操作前准备清单</h2>
+              <ul>
+                <li>已从机场官网获取有效订阅链接（请勿公开泄露订阅中的个人 Token）。</li>
+                <li>安装与当前系统匹配的官方开源客户端，避免使用第三方二次打包版本。</li>
+                <li>确保设备系统时间已开启自动网络同步，避免协议握手失败。</li>
+              </ul>
+            </section>
+
+            <div class="prose article-content">
+              <h2 id="step-1">第一步：准备客户端与订阅链接</h2>
+              <p>面向喜欢轻量化内核的用户，演示 Windows 下使用 Sing-box 导入配置文件与查看日志。 开始前请先登录已购服务的用户中心，复制对应格式（Clash YAML / Sing-box JSON / 通用订阅）的托管地址。如尚未选择节点服务，可参考本站排名前列的推荐方案：</p>
+              <table>
+                <thead><tr><th>推荐顺位与品牌</th><th>线路架构</th><th>起步价格</th><th>入门流量</th><th>单GB均价</th><th>直达入口</th></tr></thead>
+                <tbody>
+                <tr><td><strong>#5 无忧</strong></td><td>IPLC专线</td><td>¥19/月起</td><td>100 GB/月</td><td>¥0.190/GB</td><td><a class="table-cta" href="https://wep01.worryfreeaff.com/#/?code=oGi9FQ0J" target="_blank" rel="noopener noreferrer nofollow">前往官网</a></td></tr>
+                <tr><td><strong>#2 暮光网络</strong></td><td>专线节点</td><td>¥20/月起</td><td>120 GB/月</td><td>¥0.167/GB</td><td><a class="table-cta" href="https://varnexa.twilightaff.com/#/?code=8EtJCnBT" target="_blank" rel="noopener noreferrer nofollow">前往官网</a></td></tr>
+                </tbody>
+              </table>
+
+              <h2 id="step-2">第二步：导入配置并开启自动更新</h2>
+              <ol>
+                <li>打开客户端的「配置 / Profiles」或「订阅 / Subscribe」界面，点击新增配置。</li>
+                <li>粘贴刚复制的订阅链接并保存，等待客户端拉取全部节点与分流规则。</li>
+                <li>开启定时自动更新（建议每 24 小时同步一次），确保中转入口变更时自动刷新。</li>
+              </ol>
+
+              <h2 id="step-3">第三步：选择规则模式并测试主力节点</h2>
+              <ol>
+                <li>将运行模式切换为 <strong>规则模式（Rule）</strong>，确保国内网站直连、海外流量自动走代理。</li>
+                <li>对节点列表执行 URL-Test 延迟测速，优先选择延迟较低的香港、日本或新加坡主力节点。</li>
+                <li>开启系统代理（或按需启用 TUN 模式），打开海外常用站点验证连通性。</li>
+              </ol>
+
+              <h2 id="step-4">常见故障快速排查</h2>
+              <ul>
+                <li><strong>导入超时</strong>：尝试关闭其他代理软件，或切换手机热点重新拉取订阅。</li>
+                <li><strong>国内网页变慢</strong>：检查是否误开启了全局模式（Global），切回规则模式即可。</li>
+                <li><strong>节点全部超时</strong>：核对套餐剩余流量、到期时间及设备本地系统时间是否准确。</li>
+              </ul>
+              <p>更多排障指南请返回 <a href="index.html">使用教程中心（共 40 篇）</a>，或前往 <a href="../knowledge/index.html">知识库</a> 了解底层协议原理。</p>
+            </div>
+
+            <footer class="article-footer">
+              <section class="related-links-box" aria-label="延伸教程与相关内链">
+                <h2>继续学习与相关推荐</h2>
+                <div class="related-links-grid">
+                  <a class="related-link-card" href="windows-v2rayn-vless-hysteria2.html">
+                    <span class="rl-tag">相关教程 · Windows 教程</span>
+                    <strong>Windows v2rayN 配置教程：支持 VLESS Reality 与 Hysteria2 订阅</strong>
+                  </a>
+                  <a class="related-link-card" href="android-clash-meta-guide.html">
+                    <span class="rl-tag">进阶实操 · Android 教程</span>
+                    <strong>Android Clash Meta for Android 安装、导入订阅与分流教程</strong>
+                  </a>
+                  <a class="related-link-card" href="../posts/review-firefly-2027.html">
+                    <span class="rl-tag">推荐品牌测评</span>
+                    <strong>萤火虫（Firefly）机场评测：¥8/月 60GB 轻量入门方案与学生党体验分析</strong>
+                  </a>
+                  <a class="related-link-card" href="../posts/guide-soft-router-vs-bypass-router.html">
+                    <span class="rl-tag">选型与原理 · 博客文章</span>
+                    <strong>主路由、旁路由还是终端安装客户端？家庭网络代理方案对比</strong>
+                  </a>
+                </div>
+                <div class="quick-jump-strip" aria-label="快速切换栏目">
+                  <span>快速浏览：</span>
+                  <a href="index.html">全部 40 篇教程</a>
+                  <a href="../recommend/index.html">15 家机场推荐</a>
+                  <a href="../ranking/index.html">15 强排行榜</a>
+                  <a href="../knowledge/index.html">协议知识库</a>
+                  <a href="../blog/index.html">100 篇博客总览</a>
+                </div>
+              </section>
+
+              <nav class="post-prev-next" aria-label="上一篇与下一篇教程">
+                <a class="pn-link pn-prev" href="windows-proxy-conflict-fix.html">
+                  <span>← 上一篇教程（第 37 篇）</span>
+                  <strong>Windows 系统代理端口冲突与浏览器扩展打架排查教程</strong>
+                </a>
+                <a class="pn-link pn-next" href="windows-tun-mode-terminal.html">
+                  <span>下一篇教程（第 39 篇）→</span>
+                  <strong>Windows 开启 TUN 模式接管命令行、Git 与 WSL2 流量教程</strong>
+                </a>
+              </nav>
+            </footer>
+          </div>
+
+          <aside class="article-aside" aria-label="教程目录">
+            <div class="toc-card">
+              <h2>教程目录</h2>
+              <ul class="toc">
+                <li><a href="#step-1">第一步：准备客户端与订阅</a></li>
+                <li><a href="#step-2">第二步：导入并定时更新</a></li>
+                <li><a href="#step-3">第三步：规则模式与测速</a></li>
+                <li><a href="#step-4">常见故障快速排查</a></li>
+              </ul>
+            </div>
+            <div class="sidebar-card">
+              <h2 class="sidebar-title">栏目导航</h2>
+              <ul class="sidebar-links">
+                <li><a href="index.html">使用教程<span>40 篇全平台</span></a></li>
+                <li><a href="../recommend/index.html">机场推荐<span>15 家精选</span></a></li>
+                <li><a href="../ranking/index.html">机场排行<span>#1–#15 榜单</span></a></li>
+                <li><a href="../knowledge/index.html">知识库<span>协议词条</span></a></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>© 2027 VPNGo 机场百科（vpngo.wiki）. 内容仅供网络技术学习与服务选型参考，价格与线路状态以各服务商最新说明为准。</p>
+      <p class="footer-bottom-links">
+        <a href="../index.html">首页</a>
+        <a href="../about/index.html">关于</a>
+        <a href="../contact/index.html">联系</a>
+        <a href="../privacy/index.html">隐私说明</a>
+        <a href="../sitemap.xml">Sitemap</a>
+      </p>
+    </div>
+  </footer>
+  <a class="back-to-top" href="#top" aria-label="返回页面顶部">↑ 顶部</a>
+</body>
+</html>

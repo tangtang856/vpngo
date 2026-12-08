@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>机场节点知识库：代理协议、中转专线与分流原理详解 - VPNGo 机场百科</title>
+  <meta name="description" content="系统整理机场节点相关的基础术语与技术原理，包括 Shadowsocks、Trojan、VLESS、Hysteria2 协议对比以及直连、中转与 IPLC/IEPL 专线差异。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://vpngo.wiki/knowledge/">
+  <link rel="icon" type="image/svg+xml" href="../images/vpngo-logo.svg">
+
+  <meta property="og:site_name" content="VPNGo 机场百科">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="机场节点知识库：代理协议、中转专线与分流原理详解 - VPNGo 机场百科">
+  <meta property="og:description" content="梳理 Shadowsocks、Trojan、VLESS、Hysteria2 协议与中转专线原理。">
+  <meta property="og:url" content="https://vpngo.wiki/knowledge/">
+  <meta property="og:image" content="https://vpngo.wiki/images/cover-protocol-knowledge-base.svg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://vpngo.wiki/"},{"@type":"ListItem","position":2,"name":"知识库","item":"https://vpngo.wiki/knowledge/"}]},{"@type":"CollectionPage","name":"知识库","description":"系统整理机场节点相关的代理协议、中转专线与计费倍率知识词条。","url":"https://vpngo.wiki/knowledge/","inLanguage":"zh-CN"}]}</script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">跳至正文内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="VPNGo 机场百科 首页">
+        <img src="../images/vpngo-logo.svg" alt="VPNGo 机场百科 标识" width="32" height="32" class="brand-logo">
+        <span class="brand-text">
+          <span class="brand-name">VPNGo 机场百科</span>
+          <span class="brand-sub">vpngo.wiki</span>
+        </span>
+      </a>
+      <nav class="primary-nav" aria-label="主导航">
+        <ul>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../recommend/index.html">机场推荐</a></li>
+          <li><a href="../ranking/index.html">机场排行</a></li>
+          <li><a href="../reviews/index.html">机场测评</a></li>
+          <li><a href="index.html" class="is-active" aria-current="page">知识库</a></li>
+          <li><a href="../tutorials/index.html">使用教程</a></li>
+          <li><a href="../blog/index.html">博客文章</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <details class="contact-popover">
+          <summary aria-label="展开联络我们菜单">联络我们</summary>
+          <div class="contact-popover-panel" role="dialog" aria-label="官方联络方式">
+            <p class="contact-popover-title">官方商务与技术联络</p>
+            <p class="contact-popover-sub">商务合作、品牌测评入驻、套餐数据勘误或节点选型咨询，欢迎通过以下官方渠道直连：</p>
+            <div class="contact-channel-list">
+              <a class="contact-channel-btn" href="mailto:xintangtang888@gmail.com">
+                <span class="cc-icon cc-gmail" aria-hidden="true">M</span>
+                <span class="cc-meta">
+                  <strong>Gmail 商务邮箱</strong>
+                  <span>xintangtang888@gmail.com</span>
+                </span>
+              </a>
+              <a class="contact-channel-btn" href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer nofollow">
+                <span class="cc-icon cc-tg" aria-hidden="true">TG</span>
+                <span class="cc-meta">
+                  <strong>Telegram 即时联络</strong>
+                  <span>@xintangtang</span>
+                </span>
+              </a>
+            </div>
+            <div class="contact-popover-foot">
+              <span>通常 24 小时内响应</span>
+              <a href="../contact/index.html">联系详情 →</a>
+            </div>
+          </div>
+        </details>
+        <a class="search-link" href="../search/index.html"><span>搜索</span></a>
+        <details class="mobile-menu">
+          <summary>菜单</summary>
+          <nav class="mobile-menu-panel" aria-label="移动端导航">
+            <ul>
+              <li><a href="../index.html">首页</a></li>
+              <li><a href="../recommend/index.html">机场推荐</a></li>
+              <li><a href="../ranking/index.html">机场排行</a></li>
+              <li><a href="../reviews/index.html">机场测评</a></li>
+              <li><a href="index.html" class="is-active">知识库</a></li>
+              <li><a href="../tutorials/index.html">使用教程</a></li>
+              <li><a href="../blog/index.html">博客文章</a></li>
+              <li><a href="../search/index.html">站内搜索</a></li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <div class="container page-wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <ol>
+          <li><a href="../index.html">首页</a></li>
+          <li><span aria-current="page">知识库</span></li>
+        </ol>
+      </nav>
+
+      <header class="page-hero">
+        <span class="badge">协议与线路词条</span>
+        <h1>知识库</h1>
+        <p class="page-lead">系统整理机场节点相关的基础术语与技术原理，包括 Shadowsocks、Trojan、VLESS、Hysteria2 协议对比以及直连、中转与 IPLC/IEPL 专线差异。</p>
+        <div class="page-meta-row">
+          <span>数据核验：2027-12-08</span>
+          <span>信息来源：主流代理协议公开规范与网络工程通用术语</span>
+        </div>
+      </header>
+
+      <div class="content-with-sidebar">
+        <div class="content-primary">
+          <figure class="article-cover">
+            <img src="../images/cover-protocol-knowledge-base.svg" alt="传输协议与中转专线架构知识库示意图" width="1200" height="630">
+            <figcaption>理解底层线路与协议差异，有助于更准确地阅读机场测评与选型指南。</figcaption>
+          </figure>
+
+          <div class="prose section-intro-prose">
+            <h2>核心知识导航</h2>
+            <ul>
+              <li><strong>线路架构</strong>：直连节点、国内 BGP 中转、IPLC / IEPL 专线的成本与延迟差异。</li>
+              <li><strong>主流协议</strong>：Shadowsocks、Trojan、VLESS（Reality）、Hysteria2 的客户端支持与适用网络环境。</li>
+              <li><strong>流量与计费</strong>：节点倍率、按量不限时套餐、月付重置规则与设备数限制说明。</li>
+            </ul>
+            <p>了解基础概念后，可直接前往 <a href="../tutorials/index.html">使用教程</a> 或 <a href="../recommend/index.html">机场推荐</a>。</p>
+          </div>
+
+          <section class="section-articles">
+            <div class="section-head">
+              <div>
+                <h2>知识库全部词条（25 篇）</h2>
+                <p>按主题整理的完整专题内容，点击标题阅读详情。</p>
+              </div>
+              <a class="section-more" href="../blog/index.html">浏览全部 100 篇文章 →</a>
+            </div>
+            <div class="archive-list">
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="../posts/relay-vs-iplc-iepl-explained.html">中转线路、IPLC 与 IEPL 专线有什么区别？一文看懂机场节点架构</a></h3>
+                <p>拆解直连节点、国内 BGP 中转、IPLC 与 IEPL 专线的传输路径、晚高峰抗拥堵能力与成本差异。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="../posts/protocol-shadowsocks-2022-guide.html">Shadowsocks 2022 协议原理解析：与传统 AEAD 的性能及安全差异</a></h3>
+                <p>介绍 Shadowsocks 2022 在抗重放攻击、加密效率与客户端兼容性上的升级。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="../posts/protocol-trojan-tls-explained.html">Trojan 协议为什么长期稳定？TLS 流量伪装机制通俗解读</a></h3>
+                <p>解析 Trojan 如何借助标准 HTTPS/TLS 通道降低特征识别风险及适用客户端。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="../posts/protocol-vless-reality-guide.html">VLESS 与 Reality 协议详解：新一代无证书 TLS 伪装技术优势</a></h3>
+                <p>说明 VLESS Reality 相比传统 VMess 的开销优势、握手特性与内核要求。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="../posts/protocol-hysteria2-quic-guide.html">Hysteria2 协议原理与适用场景：弱网高丢包环境如何提速</a></h3>
+                <p>解析基于 QUIC/UDP 的 Hysteria2 拥塞控制机制以及在运营商 UDP 限速时的注意事项。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="../posts/protocol-tuic-v5-overview.html">TUIC v5 代理协议入门：多路复用与低握手延迟特点解析</a></h3>
+                <p>介绍 TUIC v5 的 0-RTT 连接特性、客户端支持现状及与 Hysteria2 的区别。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="../posts/protocol-wireguard-vs-proxy.html">WireGuard VPN 与代理机场协议（Clash/Sing-box）有什么区别？</a></h3>
+                <p>对比三层隧道 VPN 与应用层代理在分流灵活性、抗干扰能力与功耗上的差异。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="../posts/route-bgp-multi-line-relay.html">什么是国内 BGP 多线中转？为何能改善电信联通移动三网体验</a></h3>
+                <p>解释 BGP 任意播与多线入口机房如何解决不同宽带跨网延迟高的问题。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="../posts/route-cn2-gia-explained.html">电信 CN2 GIA（AS4809）线路科普：与普通 163 骨干网的核心差距</a></h3>
+                <p>解析电信国际出口 163 拥堵原因，以及 CN2 GIA 优质公网直连的路由特征。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="../posts/route-unicom-as9929-guide.html">联通 AS9929（CUII）精品网解析：晚高峰表现与适用人群</a></h3>
+                <p>介绍中国联通 A 网精品路由的特点及与普通 AS4837 线路的体感差异。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="../posts/route-mobile-cmin2-guide.html">中国移动 CMIN2 高端跨境线路科普：移动宽带出海优化方向</a></h3>
+                <p>解读移动 CMIN2 路由架构及其对移动家宽晚高峰延迟的改善作用。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="../posts/concept-native-ip-vs-broadcast.html">原生 IP 与广播 IP 怎么区分？对流媒体与 AI 服务有何影响</a></h3>
+                <p>解释 IP 注册归属地与机房实际位置差异如何影响 Netflix、Disney+ 与 ChatGPT 风控。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="../posts/concept-residential-isp-ip.html">家宽住宅 IP（ISP IP）是什么？为什么跨境电商与 AI 用户更看重</a></h3>
+                <p>分析机房数据中心 IP 与住宅 ISP IP 的风控权重区别及使用成本。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="../posts/concept-traffic-multiplier.html">机场节点流量倍率（0.5x / 1x / 2x）计费规则完全解读</a></h3>
+                <p>举例说明不同倍率节点如何扣减套餐流量，避免看 4K 视频时流量意外超额。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="../posts/concept-dns-leak-and-fakeip.html">DNS 泄漏与 Fake-IP 工作原理：为什么分流客户端默认开启 Fake-IP</a></h3>
+                <p>通俗讲解 Redir-Host 与 Fake-IP 两种解析模式的延迟差异及防 DNS 污染原理。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="../posts/concept-geosite-geoip-rules.html">GeoSite 与 GeoIP 分流规则数据库原理：国内直连与海外代理如何判断</a></h3>
+                <p>解释域名分流与 IP 归属分流的执行顺序，以及规则集定时更新的重要性。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="../posts/concept-tun-mode-explained.html">代理客户端 TUN 模式原理：与系统代理（System Proxy）的区别</a></h3>
+                <p>说明虚拟网卡接管与 HTTP/SOCKS5 系统代理的适用场景与常见冲突。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="../posts/concept-tcp-bbr-congestion.html">TCP BBR 拥塞控制算法科普：如何提升跨境高延迟链路吞吐</a></h3>
+                <p>通俗解释传统 CUBIC 与 Google BBR 在跨境长肥管道网络中的速度差异。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="../posts/concept-udp-relay-nat-type.html">代理节点 UDP 转发与 NAT 类型（Full Cone）对语音和游戏的影响</a></h3>
+                <p>解析外服游戏联机、Discord 语音通话为什么依赖稳定 UDP 转发。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="../posts/concept-peak-hour-congestion.html">为什么晚高峰（21:00–23:00）节点会变慢？国际出口拥堵机制解析</a></h3>
+                <p>从运营商带宽峰值、中转入口负载与落地机房性能三层拆解晚高峰卡顿根源。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="../posts/concept-subscription-format.html">Clash YAML、Sing-box JSON 与通用 Base64 订阅格式区别说明</a></h3>
+                <p>对比主流订阅格式的结构特点，说明何时需要使用订阅转换与安全注意事项。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="../posts/concept-latency-ping-vs-tcping.html">ICMP Ping、TCPing 与 URL-Test 延迟测试有什么区别？</a></h3>
+                <p>解释为什么客户端测出的延迟数值与实际网页打开速度有时并不完全一致。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="../posts/concept-ipv6-dual-stack-nodes.html">IPv6 双栈节点科普：开启或关闭 IPv6 对代理分流的影响</a></h3>
+                <p>分析家庭宽带 IPv6 环境下常见的分流泄漏问题及客户端配置建议。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="../posts/concept-sni-tls-fingerprint.html">TLS 指纹（uTLS）与 SNI 伪装基础概念：客户端内核升级的意义</a></h3>
+                <p>说明现代代理内核模拟 Chrome/Safari TLS 握手特征的原理与必要性。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2027-12-08">2027-12-08</time>
+              <div class="archive-item-body">
+                <h3><a href="../posts/concept-mtu-fragmentation.html">网络 MTU 值与分片丢包基础：解决部分网站打不开或图片加载慢</a></h3>
+                <p>介绍 PPPoE 宽带与隧道封装叠加导致 MTU 过大的症状与排查思路。</p>
+              </div>
+            </article>
+          </div>
+          </section>
+        </div>
+
+        <aside class="sidebar" aria-label="侧边栏导航与信息">
+          <section class="sidebar-card">
+            <h2 class="sidebar-title">站内搜索</h2>
+            <form class="sidebar-search" action="../search/index.html" method="get" role="search">
+              <label for="sidebar-q" class="sr-only">搜索知识库</label>
+              <input id="sidebar-q" type="search" name="q" placeholder="搜索协议、专线、倍率..." autocomplete="off">
+              <button type="submit">搜索</button>
+            </form>
+          </section>
+          <section class="sidebar-card">
+            <h2 class="sidebar-title">栏目导航</h2>
+            <ul class="sidebar-links">
+              <li><a href="../recommend/index.html">机场推荐<span>选型指南</span></a></li>
+              <li><a href="../ranking/index.html">机场排行<span>横向榜单</span></a></li>
+              <li><a href="../reviews/index.html">机场测评<span>实测记录</span></a></li>
+              <li><a href="index.html">知识库<span>协议与线路</span></a></li>
+              <li><a href="../tutorials/index.html">使用教程<span>客户端配置</span></a></li>
+              <li><a href="../blog/index.html">博客文章<span>全站汇总</span></a></li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>© 2027 VPNGo 机场百科（vpngo.wiki）. 内容仅供网络技术学习与服务选型参考。</p>
+      <p class="footer-bottom-links">
+        <a href="../index.html">首页</a>
+        <a href="../about/index.html">关于</a>
+        <a href="../contact/index.html">联系</a>
+        <a href="../privacy/index.html">隐私说明</a>
+        <a href="../sitemap.xml">Sitemap</a>
+      </p>
+    </div>
+  </footer>
+  <a class="back-to-top" href="#top" aria-label="返回页面顶部">↑ 顶部</a>
+</body>
+</html>

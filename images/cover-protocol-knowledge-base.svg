@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="机场节点协议与线路知识库封面">
+  <rect width="1200" height="630" fill="#eef2ff"/>
+  <rect x="56" y="56" width="1088" height="518" rx="20" fill="#ffffff" stroke="#c7d2fe" stroke-width="2"/>
+  <rect x="104" y="110" width="130" height="38" rx="19" fill="#4338ca"/>
+  <text x="169" y="135" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#ffffff">知识库</text>
+  <text x="104" y="226" font-family="sans-serif" font-size="50" font-weight="700" fill="#0f172a">传输协议与跨境线路词条</text>
+  <text x="104" y="284" font-family="sans-serif" font-size="25" fill="#475569">Shadowsocks · Trojan · VLESS · Hysteria2 · 中转与 IPLC/IEPL 专线解析</text>
+  <rect x="104" y="352" width="225" height="120" rx="12" fill="#eef2ff"/>
+  <text x="216" y="420" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="700" fill="#3730a3">直连线路</text>
+  <rect x="355" y="352" width="225" height="120" rx="12" fill="#eff6ff"/>
+  <text x="467" y="420" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="700" fill="#1d4ed8">BGP 中转</text>
+  <rect x="606" y="352" width="225" height="120" rx="12" fill="#f0fdfa"/>
+  <text x="718" y="420" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="700" fill="#0f766e">IEPL 专线</text>
+  <rect x="857" y="352" width="225" height="120" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="969" y="420" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="700" fill="#334155">分流与 DNS</text>
+</svg>

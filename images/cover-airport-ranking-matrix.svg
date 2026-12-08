@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="机场排行与多维对比矩阵封面">
+  <rect width="1200" height="630" fill="#f0fdfa"/>
+  <rect x="56" y="56" width="1088" height="518" rx="20" fill="#ffffff" stroke="#99f6e4" stroke-width="2"/>
+  <rect x="104" y="110" width="150" height="38" rx="19" fill="#0f766e"/>
+  <text x="179" y="135" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#ffffff">机场排行</text>
+  <text x="104" y="226" font-family="sans-serif" font-size="50" font-weight="700" fill="#0f172a">机场节点多维度横向排行</text>
+  <text x="104" y="284" font-family="sans-serif" font-size="25" fill="#475569">综合稳定性、晚高峰带宽、解锁能力、价格区间与运维透明度</text>
+  <rect x="104" y="346" width="980" height="44" rx="8" fill="#f1f5f9"/>
+  <text x="130" y="375" font-family="sans-serif" font-size="18" font-weight="700" fill="#0f172a">维度评分权重：晚高峰稳定性 35%  |  线路质量 25%  |  解锁覆盖 20%  |  性价比 20%</text>
+  <rect x="104" y="410" width="840" height="24" rx="12" fill="#1d4ed8"/>
+  <rect x="104" y="448" width="720" height="24" rx="12" fill="#0f766e"/>
+  <rect x="104" y="486" width="600" height="24" rx="12" fill="#64748b"/>
+</svg>

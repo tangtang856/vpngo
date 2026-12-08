@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="机场推荐选型指南封面">
+  <rect width="1200" height="630" fill="#eff6ff"/>
+  <rect x="56" y="56" width="1088" height="518" rx="20" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+  <rect x="104" y="110" width="150" height="38" rx="19" fill="#1d4ed8"/>
+  <text x="179" y="135" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#ffffff">机场推荐</text>
+  <text x="104" y="228" font-family="sans-serif" font-size="50" font-weight="700" fill="#0f172a">首选VPN机场推荐与场景选型</text>
+  <text x="104" y="286" font-family="sans-serif" font-size="25" fill="#475569">按稳定性、月付预算、流媒体与跨境办公需求清晰筛选</text>
+  <rect x="104" y="352" width="300" height="145" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="132" y="398" font-family="sans-serif" font-size="22" font-weight="700" fill="#1e40af">稳定办公 / 开发</text>
+  <text x="132" y="438" font-family="sans-serif" font-size="18" fill="#64748b">IEPL / IPLC 专线低丢包</text>
+  <text x="132" y="468" font-family="sans-serif" font-size="18" fill="#64748b">港日新美主力节点齐备</text>
+  <rect x="444" y="352" width="300" height="145" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="472" y="398" font-family="sans-serif" font-size="22" font-weight="700" fill="#0f766e">4K 流媒体 / AI</text>
+  <text x="472" y="438" font-family="sans-serif" font-size="18" fill="#64748b">原生或优化解锁节点</text>
+  <text x="472" y="468" font-family="sans-serif" font-size="18" fill="#64748b">晚高峰高吞吐不卡顿</text>
+  <rect x="784" y="352" width="300" height="145" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="812" y="398" font-family="sans-serif" font-size="22" font-weight="700" fill="#334155">高性价比 / 备用</text>
+  <text x="812" y="438" font-family="sans-serif" font-size="18" fill="#64748b">月付门槛低 · 流量充足</text>
+  <text x="812" y="468" font-family="sans-serif" font-size="18" fill="#64748b">适合轻量与多线路备份</text>
+</svg>
