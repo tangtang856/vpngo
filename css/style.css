@@ -159,12 +159,13 @@ summary:focus-visible {
 
 .primary-nav a {
   display: inline-block;
-  padding: 0.45rem 0.72rem;
+  padding: 0.42rem 0.6rem;
   border-radius: var(--radius-sm);
   color: var(--text-secondary);
-  font-size: 0.94rem;
+  font-size: 0.91rem;
   font-weight: 500;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .primary-nav a:hover,
@@ -1337,7 +1338,7 @@ summary:focus-visible {
 }
 
 /* Responsive */
-@media (max-width: 980px) {
+@media (max-width: 1120px) {
   .primary-nav {
     display: none;
   }
@@ -1498,7 +1499,7 @@ summary:focus-visible {
   text-decoration: none;
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1120px) {
   .brand-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1759,6 +1760,105 @@ summary:focus-visible {
     right: -40px;
   }
   .contact-cards-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Interactive Brand Comparison Tool (/compare/) */
+.compare-toolbar {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.compare-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.compare-presets-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.preset-btn {
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.preset-btn:hover,
+.preset-btn.is-active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.compare-selects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.compare-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.compare-field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.compare-field select {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--text);
+  font-size: 0.92rem;
+  font-family: var(--font-sans);
+}
+
+.compare-matrix th.col-metric {
+  width: 170px;
+  background: var(--bg-muted);
+}
+
+.compare-matrix th.col-brand {
+  background: var(--primary-soft);
+  color: var(--primary-hover);
+  font-size: 0.95rem;
+}
+
+.compare-best {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.compare-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+@media (max-width: 760px) {
+  .compare-selects {
     grid-template-columns: 1fr;
   }
 }
